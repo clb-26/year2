@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>year 2</title>
+</head>
+
+     <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        /*para naka center at responsive screen*/
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /*plate number ahsdhashda*/
+        #firstScreen, #secondScreen, #thirdScreen, #fourthScreen, #fifthScreen, #sixthScreen {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2; /*kung ano raw nasa ibabaw*/
+        }
+
+        /* INPUT BOX SA 1ST SCREEN */
+        .numberBox { 
+            text-align: center;
+            font-size: 18px;
+            letter-spacing: 3px;
+            padding: 10px;
+            width: 100%;
+            max-width: 220px;
+            border: 2px solid #d88ca8;
+            border-radius: 8px;
+            outline: none;
+            margin: 0 auto 15px auto; /*(top, right, bottom, left)*/
+            display: block; /*visible; kapag naman display: none ibig sabihin invisible*/
+        }
+
+        /* BUTTON SA 2ND SCREEN (TRY AGAIN) */
+        .actionBtn {
+            padding: 12px 24px;
+            background-color: pink;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .actionBtn:hover {
+            background-color: #d89ea9;
+        }
+
+        /*button 3rd screen (do u love me)*/
+        .buttonArea {
+            position: relative;
+            width: 320px;
+            height: 180px;
+            margin: 20px auto;
+        }
+
+        /*YESSS OFCCC :> */
+        #yesButton {
+            padding: 12px 20px;
+            background-color: rgb(240, 23, 59);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.1s;
+            position: absolute;
+            left: 28%;
+            top: 30px;
+            transform: translate(-50%, -50%); /*lumalaki kz*/
+            z-index: 1;
+        }
+
+        /* NOOOOOOOOOOOOOOOOO */
+        #noButton {
+            padding: 12px 20px;
+            background-color: lightgray;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            position: absolute;
+            left: 75%;
+            top: 30px;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+
+        /*ung 6 circles sa 4th screen*/
+        .pinCircles {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0 25px 0;
+        }
+
+        .pinDot {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #d88ca8;
+            border-radius: 50%;
+            background-color: transparent;
+            transition: all 0.2s ease;
+        }
+
+        .pinDot.filled {
+            background-color: #d88ca8;
+            box-shadow: 0 0 8px rgba(216, 140, 168, 0.7);
+            transform: scale(1.15);
+        }
+
+        /* KEYPAD */
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 65px);
+            justify-content: center;
+            gap: 12px;
+            margin: 10px auto;
+        }
+
+        .keypad button {
+            height: 55px;
+            border: none;
+            border-radius: 12px;
+            background-color: #ffe1eb;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .keypad button:hover {
+            background-color: pink;
+        }
+
+        /* LOADING HEART ANIMATION */
+            #loadingHeart {
+            font-size: 50px;
+            line-height: 1;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform-origin: center center;
+            transform: translate(-50%, -50%) scale(1);
+            z-index: 999;
+            pointer-events: none;
+            animation: heartbeat 1.5s ease-in forwards;
+}
+
+@keyframes heartbeat {
+    0%   { transform: translate(-50%, -50%) scale(1); }
+    25%  { transform: translate(-50%, -50%) scale(5); }
+    50%  { transform: translate(-50%, -50%) scale(15); }
+    75%  { transform: translate(-50%, -50%) scale(30); }
+    100% { transform: translate(-50%, -50%) scale(45); }
+}
+
+        /* 6TH SCREEN: MESSAGE, MUSIC & FLOATING IMAGES */
+        .letterBox {
+            background-color: rgba(255, 255, 255, 0.88);
+            border: 2px solid #f4b6c2;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            line-height: 1.6;
+        }
+
+        #floatingBg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floatImg {
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 15px;
+            opacity: 0.25;
+            animation: floatUpDown 6s ease-in-out infinite;
+        }
+
+        @keyframes floatUpDown {
+            0%, 100% { transform: translateY(0px) rotate(-4deg); }
+            50%      { transform: translateY(-20px) rotate(4deg); }
+        }
+
+        .musicBtn {
+            margin-top: 15px;
+            padding: 8px 16px;
+            background-color: #ffe1eb;
+            border: 1px solid #d88ca8;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+         /* 6TH SCREEN: MESSAGE RECTANGLE (ITALIC FONT) & FLOATING IMAGES */
+        .letterBox {
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 2px solid #f4b6c2;
+            border-radius: 20px;
+            padding: 30px 25px;
+            box-shadow: 0 8px 25px rgba(216, 140, 168, 0.2);
+            font-family: 'Georgia', 'Palatino Linotype', serif;
+            line-height: 1.8;
+            color: #4a2c36;
+        }
+
+        .letterBox h1 {
+            font-size: 24px;
+            color: #c95b7d;
+            margin-bottom: 15px;
+        }
+
+        .letterBox p {
+            font-size: 16px;
+        }
+
+        /* BACKGROUND LAYER PARA SA 25 TRANSPARENT FLOATING IMAGES */
+        #floatingBg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1; /* Nasa likod ng message rectangle */
+            overflow: hidden;
+        }
+
+              .floatImg {
+            position: absolute;
+            top: 105%; /* Magsisimula sa ibaba */
+            width: auto;
+            height: auto;
+            max-width: 120px;  /* Tamang laki para may space at hindi magtamaan */
+            max-height: 135px;
+            border-radius: 8px;
+            opacity: 0.3;
+            animation: floatBalloon 35s linear infinite;
+        }
+
+        @keyframes floatBalloon {
+            0% {
+                transform: translateY(0) rotate(-4deg);
+            }
+            50% {
+                transform: translateY(-65vh) rotate(4deg);
+            }
+            100% {
+                transform: translateY(-130vh) rotate(-4deg);
+            }
+        }
+
+        /* BUTTON PARA I-REPLAY ANG BUONG GIFT */
+        .replayBtn {
+            margin-top: 20px;
+            padding: 12px 24px;
+            background-color: pink;
+            border: none;
+            border-radius: 25px;
+            font-family: Arial, sans-serif;
+            font-style: normal;
+            font-size: 14px;
+            font-weight: bold;
+            color: #4a2c36;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .replayBtn:hover {
+            background-color: #f4b6c2;
+            transform: scale(1.05);
+        }
+    </style>
+
+<body>
+
+    <!-- ================= 1ST SCREEN: HOW MANY YEARS ================= -->
+    <div id="firstScreen">
+        <h1>hapi anibersary, bab!</h1>
+        <p>how many years are we?</p>
+
+        <input type="text" inputmode="numeric" id="answer" class="numberBox" placeholder="Enter years" oninput="syncAnswerInput()" onkeydown="handleYearKeydown(event)">
+
+        <div class="keypad">
+            <button type="button" onclick="enterYear('1')">1</button>
+            <button type="button" onclick="enterYear('2')">2</button>
+            <button type="button" onclick="enterYear('3')">3</button>
+
+            <button type="button" onclick="enterYear('4')">4</button>
+            <button type="button" onclick="enterYear('5')">5</button>
+            <button type="button" onclick="enterYear('6')">6</button>
+
+            <button type="button" onclick="enterYear('7')">7</button>
+            <button type="button" onclick="enterYear('8')">8</button>
+            <button type="button" onclick="enterYear('9')">9</button>
+
+            <button type="button" onclick="deleteYear()">⌫</button>
+            <button type="button" onclick="enterYear('0')">0</button>
+            <button type="button" onclick="checkAnswer()">✓</button> 
+        </div>
+    </div>
+
+    <!-- ================= 2ND SCREEN: RESULT NG 1ST SCREEN ================= -->
+
+       <div id="secondScreen" style="display: none;">
+        <h1 id="yearResultText"></h1>
+        <button type="button" id="tryAgainBtn" class="actionBtn" style="display: none;" onclick="backToFirstScreen()">Try Again</button>
+    </div>
+
+    <!-- ================= 3RD SCREEN: DO YOU LOVE ME ================= -->
+    <div id="thirdScreen" style="display: none;">
+        <h1>do you love me?</h1>
+
+        <div class="buttonArea">
+            <button type="button" id="yesButton" onclick="sayYes()">
+                YESSSS!!!
+            </button>
+
+            <button type="button" id="noButton" onmouseenter="moveNoButton()" ontouchstart="moveNoButton(event)">
+                NO :<
+            </button>
+        </div>
+        
+    </div>
+
+    <!-- IYKYK -->
+    <div id="fourthScreen" style="display: none;">
+        <h1>i love you more, my love.</h1>
+        <p1>iykyk :></p2>
+
+        <div class="pinCircles">
+            <div class="pinDot"></div>
+            <div class="pinDot"></div>
+            <div class="pinDot"></div>
+            <div class="pinDot"></div>
+            <div class="pinDot"></div>
+            <div class="pinDot"></div>
+        </div>
+
+        <div class="keypad">
+            <button type="button" onclick="enterPin('1')">1</button>
+            <button type="button" onclick="enterPin('2')">2</button>
+            <button type="button" onclick="enterPin('3')">3</button>
+
+            <button type="button" onclick="enterPin('4')">4</button>
+            <button type="button" onclick="enterPin('5')">5</button>
+            <button type="button" onclick="enterPin('6')">6</button>
+
+            <button type="button" onclick="enterPin('7')">7</button>
+            <button type="button" onclick="enterPin('8')">8</button>
+            <button type="button" onclick="enterPin('9')">9</button>
+
+            <button type="button" onclick="deletePin()">⌫</button>
+            <button type="button" onclick="enterPin('0')">0</button>
+            <button type="button" onclick="checkPasscode()">✓</button>
+        </div>
+
+         <p id="passcodeMessage" style="font-weight: bold; margin-top: 15px;"></p>
+    </div>
+    
+    <!-- LALABAS LANG ITO AFTER 4 SECONDS SA IYKYK SCREEN -->
+    <div id="loadingHeart" style="display: none;">💗</div>
+
+    <!-- ================= 5TH SCREEN: SURPRISE INTRO ================= -->
+    <div id="fifthScreen" style="display: none;">
+        <h1>suprise, bab!</h1>
+        <p>happy anniversary</p>
+    </div>
+
+    <!-- ================= 25 FLOATING TRANSPARENT IMAGES SA LIKOD ================= -->
+    <div id="floatingBg" style="display: none;"></div>
+
+    <!-- ================= 6TH SCREEN: FINAL MESSAGE RECTANGLE ================= -->
+    <div id="sixthScreen" style="display: none;">
+        <div class="letterBox">
+            <h1>Happy 2nd Anniversary, Bab! ❤️</h1>
+            <p>
+                <!-- DITO MO ILALAGAY ANG MESSAGE MO SA KANYA -->
+               <em>happy 2nd anniversy, bab! we made it to another 365 days of being official together as a couple. salamat sa diyos at kahit napapagod ka, hindi ka sumuko sa ating dalawa. we are here living and serving together for another season of advent. </em>
+<p> 
+dyk because of you natutuwa ako sa tuwing papalapit ang advent kung dati ay dahil lang malapit na magbakasyon, magsisimba kami nang terno-terno kulay ng damit kasi iyon ang sinabi ng simbahan, may puto bumbong na, makakatanggap na ulit ako ng mga regalo — it's now because of you. i'm now used to love the feeling of the season as i cling to the moments where we used to confess our feelings to each other and i call our relationship official as a couple. 
+i wrote this letter pag-uwi mo, sinadya kong hindi muna magsulat para sa'yo kahit ilang linggo ko na pinag-iisipan itong regalo ko pero tumatak sa isip ko how are so captivated by the moments we felt every special day of us. kaya sabi ko pagkalubog na lang ng araw tsaka kita susulatan. hindi man inaasahan na ganito matatapos ang araw natin, alam kong panatag pa rin ang puso nating dalawa na pangalan pa rin ng isa't isa ang naka-ukit dito. sorry, bab, pinilit pa talaga kitang sabihin kung ano ba kinikimkim mo, hindi rin kasi ako mapakali. ayoko na nang sitwasyon pagkatapos natin magsaya, 
+e may kapalit sa huli. natrauma na ko hshahsha. ayoko na nang ganon, babab. sawa na 'ko sa tuwing uuwi ka o maghihiwalay na ulit tayo may bigat pa ring dala-dala. simula nung magkaibigan pa lang tayo, hanggang sa niligawan mo ko, hanggang ngayon ba ganon pa rin set up natin? ayaw asdhashdha. (kaya ayoko rin after we make love o mag-deep talks iiwan mo ko basta) but let's have a pause from that. araw natin today. isang beses lang sa isang taon kung mangyari 'to, i want us to be more serious, sweet, and let us just feel loved in all happy way. 
+maraming nangyari ngayong taon, bab. nakakatuwa din if we will think our anniversary is at the last month of the year. as if we are reminiscing and reflecting what happened to us the whole year ashahah. that's kinda cute for me. (idk to u) but i'm glad sa lahat ng pinagsamahan natin, away, kain, aral, breakdowns, birthdays, events, milestones, small or big achievements — i am so grateful the lord gave me a man that i can celebrate, spend, and share each of my core memory inside of my mind and heart. 
+let's have a very short and quick recap (things that i find thru my gallery) of our another 365 days being tgt :> 
+</p>
+
+<p> 
+<b>january, </b> where u told me (first time, if i am not mistaken) you wanna marry me thru chats. I DO! kahit wala pang singsing... kidding aside, i don't want to jinx it as well, but i do believe the lord is preparing us, only him with the right time he prepared can tell. sana pagdating nang oras na iyon, alam ko namang ibibigay lang niya ang sign kapag handa na ang lahat, pero sana pa rin, hinihiling ko mula sa kaniya, 
+ikaw na ang makasama ko sa habang buhay. alam kong malayo pa tayo sa katotohanan despite of this two years, but my love for you is deeply the truth of everything i have right now. first month of the year pa lang marami na agad tayo nagawa tgt, nakapunta na agad tayo ng sto. nino exhibit, nabisita agad natin si gamma sa bday niya paaaa 
+</p>
+
+<p> 
+<b>so feb na, </b> uhm di ata tau nagdeyt valentines day,, nagbr pa ako Nakita ko lang nag-aaway nanaman tau... pero i remember nagkita tayo valentines (?) bakit ba tuwing special occasions nag-aaway tayo :< maybe im too much to ask nga talaga, that im expecting more kasi special occasion nga hahshahsa basta Nakita ko lang ur mom started to invite me makisama sa family date niyo hashhahsa
+</p>
+
+<p> 
+<b> then march na, </b> mahal ko, we started fixing our different research tgt (im so hapi nakatawid research mo hanggang congressss, congrats agen) naka attend tayo ng last purple fest ko sa mcu, nakapag-confess tayo nang sabay before pumunta pfest hehe tapos ito rin ung month na nakasama ako sa sunday family date niuuuu 
+april, graduation ng baby ko, mahal na araw, grad pic ko at nanood tayo ng cine na gusto mo (sponti date) at alam mo ba akala ko nung una e kaya mo gusto dahil religious movie hahshahsa from the title, defense ko (na pasado naman pero pumalpak ang product) prom, at time na pinagbagsakan ako ng langit at lupa pero sa huli nagawa mo akong gabayan para makauwi muli sa piling mo. 
+</p>
+
+<p> 
+<b> mayyyy, </b> yiz, pilgrimage agen with u. sana next year sa parokya niyo naman (Malabo makasama pilgrimage sa amin e haha) graduation ko at ni jarenz, grabe saya ng puso ko nagawa mo pa talagang humabol sa grad ko na para bang pakiramdam ko buong buo na ko at nandon ka rin sa grad ko pati parents ko kumpleto (first time kasi na both nandon sila) at nakapagfamily date pa tayo after, ung mga medals na ginawa mo, pakiramdam ko rin doon e napaka perfect ko nang tao (esp for u) kaya lumalaki ulo ko dahil sa'yo e. this month din, bab, sabay tayong nagpa medical at nagpabalik-balik sa tup para mag-enroll. dati may kirot sa'kin na hindi tayo parehas ng school, nagtatampo pa ako sa'yo non dahil pinagdasal ko iyon nang lubusan. pero tama nga at may magandang plano si lord and im happy Lalo ngayon sa TIP ka kasi nakikita ko naman how much u enjoy there, esp ur course.
+</p>
+
+<p> 
+<b> my birth month naaaa, june, </b> grabe pinakahihintay ko 'to. sabi ko talaga sa sarili ko, ok na walang gifts, basta gusto ko lang makasama ka sa birthday celebration ko. gusto ko payapa lang, buo family ko at nasa tabi rin kita. Kahit hindi nasunod ung plano hanggang pag-uwi, nakakatuwa pa rin at ang ending nakabond mo Lalo family ko Kahit wala ako.  
+</p>
+
+<p> 
+<b> noong july, </b> basta first day of school natin nandito. tapos u remember before ka official pumasok sa school e pumunta tayo a day before sa fine arts hashahs. u gave me essentials din for u school, thank u po. 
+</p>
+
+<p> 
+<b> then, august na, </b> start na talaga na sabay tayo nauwi againnnn, i didn't expect that na makauuwi na ulit tayo nang sabay hehehe pakiramdam ko sa tuwing hinihintay mo ko umuwi e isa talaga akong prinsesa na gagabayan ng knight and shining armor ko. sayang nga lang at hindi kayo nakasama noong bday celeb nina nanay at tri. nanay and i are expecting ur family will be there. this month din tayo nakanood spidermaaaaaan. 
+</p> 
+
+<p> 
+<b> ayan na, september, </b> my baby's birthmonth. we watched harana kay maria sa Parokya niyo, hehe fantasy ko talaga night drive tapos kakain :> we went sa mibffff (sowi nasama pa ung dalawa ron) at nakapagchurch din tayo non, sa moa. nakakamiss ung ganoong dates babab, ung dadaan lang tayo ng church kapag may chance near sa date natin. tapos bab, sana nasa core memory ung binilhan kita ng polo as my bday gift to u para next time bibilhan kita ng damit e papayag ka na sukatin muna...
+</p> 
+
+<p> 
+<b> october, </b> syempre pista sa bayan, buti nga pumayag ka sumama ako ulit shahsha we started having bfast, lunch, or brunch date sa makdo hehe dati Jollibee before mnhs, ngayon naman makdo sa maynila before school. u surprised me agen with movieee as part of ur bday date (bday mo pero ikaw nagbayad lahat, even gas bruh) iyon na pinakamalayong ride natin tgt, saan kaya next?
+</p> 
+
+<p> 
+<b> ofc, november, </b> our early anniversary date. thank you for that agen, bababbbb. hope u like my anniversary gifts wahahahah Kahit lahat ayoko, kundi Malaki, manipis naman tela huhuhuhuhu i swear kaya 'di ako bumili ulit kasi gusto ko ikaw naman pipili design >< 
+</p>
+
+<p> 
+and that is just some of our highlights each month. but for me, i can say it is just right, enough, true, that our love still lasts to each other and foreverrrr. let's just enjoy this, bab. we are still young, but i know, i do feel it, i know you, we are into this relationship deeply. and i do treasure your love for me more than anything. i love you, Jerome Pacheco. 
+</p>
+
+ <p class="closing"> 
+<em> xoxo, tyelsi </em>
+</p>
+            </p>
+           <button type="button" class="replayBtn" onclick="replayGift()">replay my love for you ❤️</button>
+        </div>
+    </div>
+
+    <!-- bgm beybe -->
+    <audio id="bgMusic" src="hapi anib/pics and audio/brightlikethesun.mp3" loop></audio>
+
+    </body>
+
+<script>
+/*1ST SCREEEEEEENNN*/ 
+       /*keypad*/
+        function enterYear(number) {
+            let input = document.getElementById("answer");
+            input.value = input.value + number;
+        }
+
+        /*delete number*/
+        function deleteYear() {
+            let input = document.getElementById("answer");
+            input.value = input.value.slice(0, -1);
+        }
+
+        /*checkin passcode*/
+        function syncAnswerInput() {
+            let input = document.getElementById("answer");
+            input.value = input.value.replace(/[^0-9]/g, "");
+        }
+
+        /* KAPAG PININDOT ANG ENTER KEY SA KEYBOARD SA 1ST SCREEN */
+        function handleYearKeydown(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                checkAnswer();
+            }
+        }
+
+        /*checkin*/
+        function checkAnswer() {
+            let answer = document.getElementById("answer").value.trim();
+
+            /*2nd screen*/
+            document.getElementById("firstScreen").style.display = "none";
+            document.getElementById("secondScreen").style.display = "block";
+
+            if (answer == "2") {
+                /* KUNG TAMA ANG SAGOT (2) */
+                document.getElementById("yearResultText").innerHTML = "YEEEY!! Buti naman alam mo..";
+                document.getElementById("tryAgainBtn").style.display = "none";
+
+                /* 1 SEC BAGO LUMIPAT SA 3RD SCREEN (DO YOU LOVE ME?) */
+                setTimeout(function () {
+                    document.getElementById("secondScreen").style.display = "none";
+                    document.getElementById("thirdScreen").style.display = "block";
+                }, 1000);
+            } else {
+                /*ay mali*/
+                document.getElementById("yearResultText").innerHTML = "TRY AGAIN BAB :<";
+                document.getElementById("tryAgainBtn").style.display = "inline-block";
+            }
+        }
+
+        /*balik 1st, try agen*/
+        function backToFirstScreen() {
+            document.getElementById("answer").value = "";
+            document.getElementById("secondScreen").style.display = "none";
+            document.getElementById("firstScreen").style.display = "block";
+        }
+
+
+        /*3rd: do u love me*/
+
+        /* AALIS UNG NO HEHE LALAKI UNG YES, OFCCCC (MOUSE AT TOUCHSCREEN) */
+        function moveNoButton(event) {
+            if (event && event.type === "touchstart") {
+                event.preventDefault();
+            }
+
+            let area = document.querySelector(".buttonArea");
+            let noButton = document.getElementById("noButton");
+
+            /* Para hindi lumagpas sa box pag lumipad na */
+            noButton.style.transform = "none";
+
+            let maxLeft = area.clientWidth - noButton.offsetWidth;
+            let maxTop = area.clientHeight - noButton.offsetHeight;
+
+            noButton.style.left = Math.floor(Math.random() * maxLeft) + "px";
+            noButton.style.top = Math.floor(Math.random() * maxTop) + "px";
+
+            /* Lalaki ang YES mula sa mismong gitna niya */
+            let yesButton = document.getElementById("yesButton");
+            let currentSize = parseFloat(window.getComputedStyle(yesButton).fontSize);
+            yesButton.style.fontSize = (currentSize + 5) + "px";
+        }
+
+        /*yes*/
+        function sayYes() {
+            document.getElementById("thirdScreen").style.display = "none";
+            document.getElementById("fourthScreen").style.display = "block";
+        }
+
+
+        /*4th screen*/
+
+        /* STORING PIN */
+        let enteredPin = "";
+
+        /* INPUT NUMBER USING PINK KEYPAD */
+        function enterPin(number) {
+            if (enteredPin.length < 6) {
+                enteredPin = enteredPin + number;
+                updateCircles();
+            }
+        }
+
+        /* KUKULAYAN (SHADE) UNG 6 CIRCLES BASE SA DAMI NG DIGITS */
+        function updateCircles() {
+            let circles = document.querySelectorAll(".pinDot");
+            circles.forEach(function (circle, index) {
+                if (index < enteredPin.length) {
+                    circle.classList.add("filled");
+                } else {
+                    circle.classList.remove("filled");
+                }
+            });
+        }
+
+        /* DELETE LAST NUMBER SA PASSCODE */
+        function deletePin() {
+            enteredPin = enteredPin.slice(0, -1);
+            updateCircles();
+        }
+
+        /* KEYBOARD TYPE INPUT SA 4TH SCREEN*/
+        document.addEventListener("keydown", function (event) {
+            if (document.getElementById("fourthScreen").style.display === "block") {
+                if (event.key >= "0" && event.key <= "9") {
+                    enterPin(event.key);
+                } else if (event.key === "Backspace") {
+                    deletePin();
+                } else if (event.key === "Enter") {
+                    event.preventDefault();
+                    checkPasscode();
+                }
+            }
+        });
+
+       /* CORRECT PASS: 120324 -> LOADING HEART -> LIPAT SA 5TH SCREEN */
+         function checkPasscode() {
+            if (enteredPin == "120324") {
+                document.getElementById("passcodeMessage").innerHTML = "SO GALING!! CORRECT!!";
+
+                /* STEP 1: STAY MUNA SA IYKYK SCREEN NANG 2*/
+                setTimeout(function () {
+                    let heart = document.getElementById("loadingHeart");
+                    
+                    /* IPAPAKITA ANG HEART AT MAG-E-EXPAND SA GITNA NG IYKYK SCREEN */
+                    heart.style.display = "block";
+                    heart.style.animation = "none";
+                    heart.offsetHeight; /* Para siguradong mag-start sa scale(1) */
+                    heart.style.animation = "heartbeat 1.5s ease-in forwards";
+
+                    /* STEP 2: AFTER 1.5 SECONDS NA PAG-EXPAND NG HEART, LIPAT SA 5TH SCREEN */
+                    setTimeout(function () {
+                        heart.style.display = "none";
+                        document.getElementById("fourthScreen").style.display = "none";
+                        document.getElementById("fifthScreen").style.display = "block";
+
+                        /* TUTUGTOG ANG MUSIC */
+                        let music = document.getElementById("bgMusic");
+                        if (music) {
+                            music.play().catch(function (err) {
+                                console.log("Music autoplay blocked:", err);
+                            });
+                        }
+ 
+                        /* STEP 3: AFTER 1.5 SECONDS SA "SURPRISE FOR YOU...", LIPAT SA MESSAGE */
+                        setTimeout(function () {
+                            document.getElementById("fifthScreen").style.display = "none";
+                            createFloatingImages();
+                            document.getElementById("floatingBg").style.display = "block";
+                            document.getElementById("sixthScreen").style.display = "block";
+                        }, 1000);
+
+                    }, 1000);
+
+                }, 1500);
+            } else {
+                document.getElementById("passcodeMessage").innerHTML = "babab, wrong :<";
+                setTimeout(function () {
+                    enteredPin = "";
+                    updateCircles();
+                    document.getElementById("passcodeMessage").innerHTML = "";
+                }, 1000);
+            }
+        }
+
+        /* pictures */
+           function createFloatingImages() {
+            let bg = document.getElementById("floatingBg");
+            bg.innerHTML = "";
+
+            let photos = [
+                "hapi anib/pics and audio/1.jpg", "hapi anib/pics and audio/2.jpg", "hapi anib/pics and audio/3.jpg",
+                "hapi anib/pics and audio/4.jpg", "hapi anib/pics and audio/5.jpg", "hapi anib/pics and audio/6.jpg",
+                "hapi anib/pics and audio/7.jpg", "hapi anib/pics and audio/8.jpg", "hapi anib/pics and audio/9.jpg",
+                "hapi anib/pics and audio/10.jpg", "hapi anib/pics and audio/11.jpg", "hapi anib/pics and audio/12.jpg",
+                "hapi anib/pics and audio/13.jpg", "hapi anib/pics and audio/14.jpg", "hapi anib/pics and audio/15.jpg",
+                "hapi anib/pics and audio/16.jpg", "hapi anib/pics and audio/17.jpg", "hapi anib/pics and audio/18.jpg",
+                "hapi anib/pics and audio/19.jpg", "hapi anib/pics and audio/20.jpg", "hapi anib/pics and audio/21.jpg",
+                "hapi anib/pics and audio/22.jpg", "hapi anib/pics and audio/23.jpg", "hapi anib/pics and audio/24.jpg",
+                "hapi anib/pics and audio/25.jpg"
+            ];
+
+              let speed = 35; /* Pare-parehong bilis para hindi mag-overtake habang lumilipad */
+            let placed = []; /* Tandaan ang pwesto ng mga nailagay na para hindi magtamaan */
+
+            for (let i = 0; i < 25; i++) {
+                let img = document.createElement("img");
+                img.src = photos[i % photos.length];
+                img.className = "floatImg";
+
+                let x, y, tooClose;
+                let attempts = 0;
+
+                /* Maghanap ng random spot na may sapat na space sa ibang pictures */
+                do {
+                    x = Math.random() * 88;  /* 0% hanggang 88% pakaliwa-pakanan */
+                    y = Math.random() * 100; /* 0% hanggang 100% ng lipad pataas */
+                    tooClose = false;
+
+                    for (let p of placed) {
+                        let dx = Math.abs(x - p.x);
+                        let dy = Math.min(Math.abs(y - p.y), 100 - Math.abs(y - p.y));
+                        /* Minimum safe space: 14% horizontal at 15% vertical */
+                        if (dx < 14 && dy < 15) {
+                            tooClose = true;
+                            break;
+                        }
+                    }
+                    attempts++;
+                } while (tooClose && attempts < 100);
+
+                placed.push({ x: x, y: y });
+
+                img.style.left = x + "%";
+                img.style.animationDuration = speed + "s";
+                img.style.animationDelay = -((y / 100) * speed) + "s";
+
+                            bg.appendChild(img);
+                        }
+        }
+                  /* REPLAY MY LOVE FOR YOU: IBABALIK SA PINAKASIMULA NG GIFT */
+        function replayGift() {
+            location.reload();
+        }
+    
+    </script>
+</body>
+</html>
